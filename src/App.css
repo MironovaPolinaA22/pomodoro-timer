@@ -1,38 +1,98 @@
-.App {
+body {
+  font-family: 'Arial', sans-serif;
+  background-color: #f4f4f9;
+  margin: 0;
+  padding: 10px;
+  font-size: 16px;
+}
+
+.app-container {
+  padding: 20px;
+  max-width: 400px;
+  margin: auto;
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+h1 {
+  font-size: clamp(1.5em, 5vw, 2em);
+  margin-bottom: 20px;
+  color: #444;
+  font-weight: normal;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.4); 
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  justify-content: center; 
+  align-items: center; 
+  z-index: 999; 
 }
 
-.App-link {
-  color: #61dafb;
+.notification {
+  background: #fff;
+  border: 1px solid #ccc;
+  padding: 20px 30px;
+  border-radius: 12px; 
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2); 
+  max-width: 300px;
+  width: 80%;
+  font-size: 1.1em;
+  text-align: center;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+
+button {
+  padding: 12px 24px;
+  margin: 8px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background-color: #87ceeb;
+  color: #fff;
+  font-size: clamp(1em, 3vw, 1.2em);
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+button:hover {
+  background-color: #66b2e1;
+  transform: scale(1.02);
+}
+
+button:disabled {
+  background-color: #a0c4de;
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.timer {
+  font-family: 'Courier New', monospace;
+  font-size: clamp(2.5em, 8vw, 4em);
+  margin: 20px 0;
+  color: #222;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+.counter {
+  margin-top: 20px;
+  font-size: clamp(1.2em, 3vw, 1.5em);
+  color: #555;
+  text-align: center;
+}
+
+@media (max-width: 500px) {
+  body {
+    padding: 10px;
   }
-  to {
-    transform: rotate(360deg);
+  .app-container {
+    padding: 15px;
+  }
+  h1 {
+    font-size: 1.8em;
   }
 }
