@@ -7,6 +7,7 @@ import Controls from './components/Controls';
 import Modes from './components/Modes';
 import PomodoroCounter from './components/PomodoroCounter';
 import Notification from './components/Notification';
+import { RootState, AppDispatch } from './app/store';
 
 import {
   setMode,
@@ -18,17 +19,19 @@ import {
 } from './app/timerSlice';
 
 function App() {
-  const dispatch = useDispatch();
+
+  const dispatch = useDispatch<AppDispatch>();
+
   const {
     timeLeft,
     isRunning,
     completedPomodoros,
     showNotification,
     message
-  } = useSelector((state) => state.timer);
+  } = useSelector((state: RootState) => state.timer);
 
   useEffect(() => {
-    let timerId;
+    let timerId: ReturnType<typeof setInterval> | undefined;
     if (isRunning) {
       timerId = setInterval(() => {
         dispatch(tick());
@@ -37,14 +40,10 @@ function App() {
     return () => clearInterval(timerId);
   }, [isRunning, dispatch]);
 
-  useEffect(() => {
-  }, [showNotification]);
-
   const handleCloseNotification = () => {
     dispatch(hideNotification());
   };
-
-  const handleModeChange = (newMode) => {
+  const handleModeChange = (newMode: string) => {
     dispatch(setMode(newMode));
   };
   const handleStart = () => dispatch(startTimer());

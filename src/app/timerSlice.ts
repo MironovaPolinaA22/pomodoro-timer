@@ -1,6 +1,16 @@
-import { createSlice } from '@reduxjs/toolkit';
+import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
-const initialState = {
+export type TimerMode = 'work' | 'short' | 'long';
+
+export interface TimerState {
+  mode: TimerMode | string; 
+  timeLeft: number;
+  isRunning: boolean;
+  completedPomodoros: number;
+  showNotification: boolean;
+  message: string;
+}
+const initialState: TimerState = {
   mode: 'work',
   timeLeft: 1500,
   isRunning: false,
@@ -13,7 +23,7 @@ export const timerSlice = createSlice({
   name: 'timer',
   initialState,
   reducers: {
-    setMode: (state, action) => {
+    setMode: (state, action: PayloadAction<string>) => {
       state.mode = action.payload;
       switch (action.payload) {
         case 'work':
@@ -75,3 +85,4 @@ export const timerSlice = createSlice({
 export const { setMode, tick, startTimer, pauseTimer, resetTimer, hideNotification } = timerSlice.actions;
 
 export default timerSlice.reducer;
+;

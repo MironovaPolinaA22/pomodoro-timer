@@ -1,6 +1,11 @@
 import React from 'react';
 
-const Notification = ({ message, onClose }) => {
+interface NotificationProps {
+  message: string;
+  onClose: () => void;
+}
+
+const Notification: React.FC<NotificationProps> = ({ message, onClose }) => {
   if (!message) return null;
 
   return (

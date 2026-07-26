@@ -1,6 +1,10 @@
 import React from 'react';
 
-const Modes = ({ onChangeMode }) => {
+interface ModesProps {
+  onChangeMode: (newMode: 'work' | 'short' | 'long') => void;
+}
+
+const Modes: React.FC<ModesProps> = ({ onChangeMode }) => {
   return (
     <div style={{ marginBottom: '20px' }}>
       <button onClick={() => onChangeMode('work')}>Работа</button>
